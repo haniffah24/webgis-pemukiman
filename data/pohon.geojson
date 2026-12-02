@@ -1,0 +1,187 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "properties": {
+        "id": 1,
+        "Name": "Pohon 1",
+        "Wilayah": "Pesisir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.451656, 0.540239]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "properties": {
+        "id": 2,
+        "Name": "Pohon 2",
+        "Wilayah": "Pesisir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.453753, 0.540803]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "properties": {
+        "id": 3,
+        "Name": "Pohon 3",
+        "Wilayah": "Limbungan Baru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.436162, 0.567649]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "properties": {
+        "id": 4,
+        "Name": "Pohon 4",
+        "Wilayah": "Limbungan Baru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.437554, 0.564264]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "properties": {
+        "id": 5,
+        "Name": "Pohon 5",
+        "Wilayah": "Limbungan Baru"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.440544, 0.563711]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "properties": {
+        "id": 6,
+        "Name": "Pohon 6",
+        "Wilayah": "Suka Mulia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.454837, 0.522134]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "properties": {
+        "id": 7,
+        "Name": "Pohon 7",
+        "Wilayah": "Suka Mulia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.456448, 0.523061]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "properties": {
+        "id": 8,
+        "Name": "Pohon 8",
+        "Wilayah": "Suka Mulia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.459398, 0.520499]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "properties": {
+        "id": 9,
+        "Name": "Pohon 9",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.441474, 0.533962]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "properties": {
+        "id": 10,
+        "Name": "Pohon 10",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.441983, 0.534012]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "properties": {
+        "id": 11,
+        "Name": "Pohon 11",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.441986, 0.533224]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "properties": {
+        "id": 12,
+        "Name": "Pohon 12",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.434998, 0.515765]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "properties": {
+        "id": 13,
+        "Name": "Pohon 13",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.444105, 0.516122]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "properties": {
+        "id": 14,
+        "Name": "Pohon 14",
+        "Wilayah": "Senapelan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [101.447024, 0.512302]
+      }
+    }
+  ]
+}

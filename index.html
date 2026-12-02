@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | WebGIS Kualitas Lingkungan Permukiman Pekanbaru</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ATAS (sama di ketiga halaman) ===== -->
+  <header class="navbar">
+    <div class="logo">WebGIS Kualitas Lingkungan Permukiman</div>
+    <nav>
+      <a href="index.html" class="aktif">Beranda</a>
+      <a href="peta.html">Peta Persebaran</a>
+      <a href="analisis.html">Hasil Analisis</a>
+    </nav>
+  </header>
+
+  <!-- ===== BAGIAN JUDUL BESAR ===== -->
+  <section class="hero">
+    <h1>Peta Indeks Kualitas Lingkungan Permukiman<br>Kota Pekanbaru</h1>
+    <p>WebGIS hasil survei dan analisis spasial persebaran area permukiman,
+       jalan lingkungan, pohon, dan tempat sampah di lima area permukiman Kota Pekanbaru.</p>
+    <a class="tombol" href="peta.html">Lihat Peta Persebaran</a>
+    <a class="tombol garis" href="analisis.html">Lihat Hasil Analisis</a>
+  </section>
+
+  <!-- ===== ISI UTAMA ===== -->
+  <main class="konten">
+
+    <section>
+      <h2>Latar Belakang</h2>
+      <!-- GANTI dengan ringkasan Bab I lapliveoran kelompok -->
+      <p>Kualitas lingkungan permukiman dipengaruhi oleh ketersediaan sarana dasar seperti
+         jalan lingkungan, vegetasi, dan fasilitas persampahan. Proyek ini memetakan sarana
+         tersebut dari hasil survei lapangan, lalu menganalisisnya dengan Sistem Informasi
+         Geografis untuk membandingkan kondisi antar-area permukiman.</p>
+    </section>
+
+    <section>
+      <h2>Tujuan</h2>
+      <ul>
+        <li>Memetakan persebaran area permukiman, jalan lingkungan, pohon, dan tempat sampah.</li>
+        <li>Menganalisis jumlah, kerapatan, dan jangkauan objek lingkungan pada setiap area.</li>
+        <li>Membandingkan indikator lingkungan antar-area permukiman.</li>
+        <li>Menyusun Peta Indeks Kualitas Lingkungan Permukiman.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Wilayah Penelitian</h2>
+      <p>Penelitian dilakukan pada lima area permukiman di Kota Pekanbaru, Provinsi Riau:
+         <strong>Limbungan Baru, Pesisir, Senapelan, Sukajadi, dan Suka Mulia</strong>.</p>
+    </section>
+
+    <section>
+      <h2>Data yang Digunakan</h2>
+      <div class="kartu-grid">
+        <div class="kartu"><div class="angka">5</div>Area permukiman (poligon)</div>
+        <div class="kartu"><div class="angka">33</div>Ruas jalan (garis)</div>
+        <div class="kartu"><div class="angka">14</div>Pohon (titik)</div>
+        <div class="kartu"><div class="angka">18</div>Tempat sampah (titik)</div>
+      </div>
+      <p>Sistem koordinat data web: WGS 84 (EPSG:4326). Analisis jarak dan luas dihitung
+         dalam WGS 84 / UTM Zona 47N (EPSG:32647).</p>
+    </section>
+
+    <section>
+      <h2>Analisis yang Dilakukan</h2>
+      <div class="kartu-grid">
+        <div class="kartu">
+          <h3>Spatial Query</h3>
+          Menghitung jumlah pohon, tempat sampah, dan panjang jalan di dalam setiap area permukiman.
+        </div>
+        <div class="kartu">
+          <h3>Buffer Analysis</h3>
+          Membuat zona jangkauan di sekitar tempat sampah dan menghitung persentase luas area yang terjangkau.
+        </div>
+        <div class="kartu">
+          <h3>Indeks</h3>
+          Lima indikator diberi skor 1–3, dirata-rata, lalu dikelompokkan menjadi Baik, Sedang, atau Buruk.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== BAGIAN BAWAH ===== -->
+  <footer>
+    Proyek Mata Kuliah Sistem Informasi Geografis · Kelompok 5 ·
+    Peta dasar © kontributor OpenStreetMap
+  </footer>
+
+</body>
+</html>

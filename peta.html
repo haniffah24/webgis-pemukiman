@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Persebaran | WebGIS Kualitas Lingkungan Permukiman</title>
+
+  <!-- CSS bawaan OpenLayers (tombol zoom, atribusi, dll.) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
+  <!-- CSS kita sendiri -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="halaman-peta">
+
+  <!-- ===== MENU ATAS ===== -->
+  <header class="navbar">
+    <div class="logo">WebGIS Kualitas Lingkungan Permukiman</div>
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="peta.html" class="aktif">Peta Persebaran</a>
+      <a href="analisis.html">Hasil Analisis</a>
+    </nav>
+  </header>
+
+  <!-- ===== PANEL KIRI + PETA ===== -->
+    <!-- ===== PETA PENUH + PANEL MENGAMBANG ===== -->
+  <div class="wadah-peta">
+    <div id="peta"></div>
+
+    <aside class="panel-mengambang" id="panel-layer">
+      <div class="panel-kepala">
+        <h2>Layer &amp; Legenda</h2>
+        <button class="tombol-lipat" id="tombol-lipat" title="Sembunyikan panel" aria-expanded="true">−</button>
+      </div>
+
+      <div class="panel-isi">
+        <div class="kontrol-layer">
+          <label>
+            <input type="checkbox" value="area" checked>
+            <span class="simbol simbol-area" data-warna="area"></span>
+            Area permukiman <span class="jumlah" id="jumlah-area"></span>
+          </label>
+
+          <label>
+            <input type="checkbox" value="jalan" checked>
+            <span class="simbol simbol-garis" data-warna="jalanUtama"></span>
+            Jalan permukiman <span class="jumlah" id="jumlah-jalan"></span>
+          </label>
+          <div class="legenda-sub">
+            <span class="simbol simbol-garis" data-warna="jalanUtama"></span> Jalur Utama
+          </div>
+          <div class="legenda-sub">
+            <span class="simbol simbol-garis tipis" data-warna="jalanLokal"></span> Jalur Lokal
+          </div>
+
+          <label>
+            <input type="checkbox" value="pohon" checked>
+            <span class="simbol simbol-titik" data-warna="pohon"></span>
+            Pohon <span class="jumlah" id="jumlah-pohon"></span>
+          </label>
+
+          <label>
+            <input type="checkbox" value="sampah" checked>
+            <span class="simbol simbol-kotak" data-warna="sampah"></span>
+            Tempat sampah <span class="jumlah" id="jumlah-sampah"></span>
+          </label>
+        </div>
+
+        <div class="info-wilayah">
+          <h3>Info</h3>
+          <p>Lima area permukiman di Kota Pekanbaru: Limbungan Baru, Pesisir,
+             Senapelan, Sukajadi, dan Suka Mulia.</p>
+          <p class="sumber">Sumber data: survei lapangan kelompok. Peta dasar: OpenStreetMap.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== SCRIPT (selalu di paling bawah body) ===== -->
+  <!-- Popup: disiapkan di sini, lalu dipindahkan ke peta oleh JavaScript -->
+  <div id="popup" class="popup">
+    <button class="popup-tutup" title="Tutup">&times;</button>
+    <div class="popup-isi"></div>
+  </div>
+
+  <!-- ===== SCRIPT (selalu di paling bawah body) ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/peta.js"></script>
+</body>
+</html>
