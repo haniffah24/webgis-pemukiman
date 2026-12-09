@@ -562,3 +562,12 @@ footer {
   .bar-analisis .bar-dalam { width: auto; max-height: 50vh; }
   .peta-analisis .kanvas-peta { flex: none; height: 65vh; min-height: 360px; }
 }
+
+/* Sub-judul di bagian Metode Penilaian */
+.konten h3 {
+  margin: 22px 0 6px;
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--daun-tua);
+}

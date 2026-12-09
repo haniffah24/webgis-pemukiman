@@ -95,13 +95,34 @@
   <main class="konten konten-lebar">
     <section>
       <h2>Metode Penilaian</h2>
+
+      <h3>Metode utama</h3>
+      <ul>
+        <li><strong>Indeks komposit</strong> dari lima indikator; setiap area mendapat skor 0 sampai 100.</li>
+        <li><strong>Normalisasi min–max</strong> (skor 0 sampai 1) supaya indikator yang satuannya berbeda dapat digabung.</li>
+        <li><strong>Pembobotan sama rata</strong> (<em>equal weighting</em>): setiap indikator berbobot 20%.</li>
+        <li><strong>Klasifikasi tiga kelas</strong> (Buruk, Sedang, Baik) dengan interval sama, dengan batas 33,34 dan 66,67.</li>
+      </ul>
+
+      <h3>Teknik analisis spasial (ArcMap)</h3>
+      <ul>
+        <li><strong>Proyeksi ke UTM 47N</strong> agar jarak dan luas akurat (dalam meter).</li>
+        <li><strong>Spatial Join</strong> (<em>contains/within</em>): menghitung jumlah titik tempat sampah dan pohon di setiap area.</li>
+        <li><strong>Buffer 200 m</strong> (<em>dissolve all</em>) dan <strong>Intersect</strong>: menghitung persentase luas area yang terlayani tempat sampah (analisis jangkauan layanan).</li>
+        <li><strong>Intersect (garis)</strong> dan <strong>Summary Statistics</strong>: memotong ruas jalan per area lalu menjumlahkan panjangnya.</li>
+        <li><strong>Field Calculator</strong>: menghitung kepadatan (per penduduk dan per km²) serta skor normalisasi.</li>
+        <li><strong>Uji sensitivitas</strong>: buffer 100, 200, dan 300 m, serta bobot yang dibalik atau diubah.</li>
+      </ul>
+
+      <h3>Lima indikator</h3>
       <ol>
-        <li><strong>Spatial Query</strong>: jumlah pohon dan tempat sampah dihitung dari titik yang berada di dalam poligon area; panjang jalan dihitung dari ruas jalan OpenStreetMap yang dipotong batas setiap area.</li>
-        <li><strong>Buffer Analysis</strong>: zona jangkauan 100, 200, dan 300 m di sekitar tempat sampah dibuat dalam proyeksi UTM 47N. Indikator cakupan memakai buffer 200 m, yaitu persentase luas area yang masuk zona tersebut.</li>
-        <li><strong>Lima indikator</strong>: cakupan buffer (%), tempat sampah per 1.000 penduduk, pohon per km², panjang jalan per km², dan kepadatan penduduk (semakin padat, nilainya semakin rendah).</li>
-        <li><strong>Normalisasi min–max</strong>: setiap indikator diubah ke skala 0–1 berdasarkan nilai terendah dan tertinggi di antara kelima area.</li>
-        <li><strong>Indeks</strong> = 100 × rata-rata kelima nilai (bobot sama, masing-masing 0,2), lalu dikelompokkan menjadi Buruk, Sedang, atau Baik.</li>
+        <li><strong>Cakupan layanan sampah</strong>: persentase luas area dalam buffer 200 m. Semakin besar, semakin baik.</li>
+        <li><strong>Tempat sampah per 1.000 penduduk</strong>. Semakin besar, semakin baik.</li>
+        <li><strong>Pohon per km²</strong>. Semakin besar, semakin baik.</li>
+        <li><strong>Panjang jalan per km²</strong> (kerapatan jalan). Semakin besar, semakin baik.</li>
+        <li><strong>Kepadatan penduduk</strong>, nilainya dibalik karena semakin padat semakin buruk.</li>
       </ol>
+
       <p class="catatan">Kategori bersifat <strong>relatif antar-lima area</strong>, bukan standar mutlak.
          Data tidak mencakup kondisi pohon, kondisi jalan, atau drainase.</p>
     </section>
