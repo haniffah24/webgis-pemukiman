@@ -104,19 +104,31 @@
 
     <section>
       <h2>Analisis yang Dilakukan</h2>
-      <div class="kartu-grid">
+      <div class="kartu-grid kartu-analisis">
         <div class="kartu">
-          <h3>Spatial Query</h3>
-          Menghitung jumlah pohon, tempat sampah, dan panjang jalan di dalam setiap area permukiman.
+          <h3>Spatial Join</h3>
+          Setelah data diproyeksikan ke UTM 47N, jumlah tempat sampah dan pohon dihitung per area
+          dengan Spatial Join (contains/within).
         </div>
         <div class="kartu">
           <h3>Buffer Analysis</h3>
-          Membuat zona jangkauan di sekitar tempat sampah dan menghitung persentase luas area yang terjangkau.
+          Buffer 200 m di sekitar tempat sampah (dissolve all) di-intersect dengan area untuk
+          menghitung persentase luas area yang terlayani.
         </div>
         <div class="kartu">
-          <h3>Indeks</h3>
-          Lima indikator dinormalisasi ke skala 0–1, dirata-rata dengan bobot sama, dikalikan 100,
-          lalu dikelompokkan menjadi Baik, Sedang, atau Buruk.
+          <h3>Panjang Jalan</h3>
+          Ruas jalan dipotong batas setiap area dengan Intersect, lalu panjangnya dijumlahkan
+          dengan Summary Statistics.
+        </div>
+        <div class="kartu">
+          <h3>Indeks Komposit</h3>
+          Lima indikator dinormalisasi min–max ke skala 0–1, digabung dengan bobot sama rata
+          (masing-masing 20%), sehingga setiap area mendapat skor 0 sampai 100.
+        </div>
+        <div class="kartu">
+          <h3>Klasifikasi dan Uji Sensitivitas</h3>
+          Skor dikelompokkan menjadi Buruk, Sedang, atau Baik dengan interval sama
+          (batas 33,34 dan 66,67). Hasilnya diuji dengan buffer 100/200/300 m dan bobot yang diubah.
         </div>
       </div>
     </section>

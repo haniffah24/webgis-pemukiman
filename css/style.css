@@ -563,11 +563,33 @@ footer {
   .peta-analisis .kanvas-peta { flex: none; height: 65vh; min-height: 360px; }
 }
 
-/* Sub-judul di bagian Metode Penilaian */
-.konten h3 {
+/* Sub-judul di bagian Metode Penilaian (hanya h3 langsung di dalam section, bukan di kartu) */
+.konten section > h3 {
   margin: 22px 0 6px;
   font-family: var(--font-judul);
   font-weight: 400;
   font-size: 1.3rem;
   color: var(--daun-tua);
 }
+
+/* Lima kartu analisis di Beranda: baris atas 3 kartu, baris bawah 2 kartu (sama lebar) */
+.kartu-analisis {
+  grid-template-columns: repeat(6, 1fr);
+  align-items: stretch;
+}
+.kartu-analisis .kartu { grid-column: span 2; }
+.kartu-analisis .kartu:nth-child(n+4) { grid-column: span 3; }
+.kartu-analisis .kartu h3 { margin-bottom: 6px; }
+
+@media (max-width: 900px) {
+  .kartu-analisis { grid-template-columns: repeat(2, 1fr); }
+  .kartu-analisis .kartu,
+  .kartu-analisis .kartu:nth-child(n+4) { grid-column: auto; }
+  .kartu-analisis .kartu:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .kartu-analisis { grid-template-columns: 1fr; }
+}
+
+/* Latar hero selebar layar tidak boleh memunculkan scroll horizontal */
+body:not(.halaman-peta) { overflow-x: hidden; }
