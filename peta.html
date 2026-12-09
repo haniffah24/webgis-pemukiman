@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peta Persebaran | WebGIS Kualitas Lingkungan Permukiman</title>
 
-  <!-- CSS bawaan OpenLayers (tombol zoom, atribusi, dll.) -->
+  <!-- Font tema lingkungan (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <!-- CSS bawaan OpenLayers -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
   <!-- CSS kita sendiri -->
   <link rel="stylesheet" href="css/style.css">
@@ -15,7 +19,10 @@
 
   <!-- ===== MENU ATAS ===== -->
   <header class="navbar">
-    <div class="logo">WebGIS Kualitas Lingkungan Permukiman</div>
+    <div class="logo">
+      <svg class="daun-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="#4aa84a"/><path d="M5 19c3-5 7-8 11-10" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      WebGIS Kualitas Lingkungan Permukiman
+    </div>
     <nav>
       <a href="index.html">Beranda</a>
       <a href="peta.html" class="aktif">Peta Persebaran</a>
@@ -23,62 +30,84 @@
     </nav>
   </header>
 
-  <!-- ===== PANEL KIRI + PETA ===== -->
-    <!-- ===== PETA PENUH + PANEL MENGAMBANG ===== -->
+  <!-- ===== SIDEBAR KIRI + PETA ===== -->
   <div class="wadah-peta">
-    <div id="peta"></div>
 
-    <aside class="panel-mengambang" id="panel-layer">
-      <div class="panel-kepala">
-        <h2>Layer &amp; Legenda</h2>
-        <button class="tombol-lipat" id="tombol-lipat" title="Sembunyikan panel" aria-expanded="true">−</button>
-      </div>
-
-      <div class="panel-isi">
-        <div class="kontrol-layer">
-          <label>
-            <input type="checkbox" value="area" checked>
-            <span class="simbol simbol-area" data-warna="area"></span>
-            Area permukiman <span class="jumlah" id="jumlah-area"></span>
-          </label>
-
-          <label>
-            <input type="checkbox" value="jalan" checked>
-            <span class="simbol simbol-garis" data-warna="jalanUtama"></span>
-            Jalan permukiman <span class="jumlah" id="jumlah-jalan"></span>
-          </label>
-          <div class="legenda-sub">
-            <span class="simbol simbol-garis" data-warna="jalanUtama"></span> Jalur Utama
-          </div>
-          <div class="legenda-sub">
-            <span class="simbol simbol-garis tipis" data-warna="jalanLokal"></span> Jalur Lokal
-          </div>
-
-          <label>
-            <input type="checkbox" value="pohon" checked>
-            <span class="simbol simbol-titik" data-warna="pohon"></span>
-            Pohon <span class="jumlah" id="jumlah-pohon"></span>
-          </label>
-
-          <label>
-            <input type="checkbox" value="sampah" checked>
-            <span class="simbol simbol-kotak" data-warna="sampah"></span>
-            Tempat sampah <span class="jumlah" id="jumlah-sampah"></span>
-          </label>
+    <!-- SIDEBAR KIRI: info area + peringkat (terbuka saat area diklik) -->
+    <aside class="bar-kiri" id="bar-area" aria-hidden="true">
+      <div class="bar-dalam">
+        <div class="panel-kepala">
+          <h2 id="judul-area">Area</h2>
+          <button class="tombol-lipat" id="tutup-area" title="Tutup">&times;</button>
         </div>
-
-        <div class="info-wilayah">
-          <h3>Info</h3>
-          <p>Lima area permukiman di Kota Pekanbaru: Limbungan Baru, Pesisir,
-             Senapelan, Sukajadi, dan Suka Mulia.</p>
-          <p class="sumber">Sumber data: survei lapangan kelompok. Peta dasar: OpenStreetMap.</p>
-        </div>
+        <div class="panel-isi" id="isi-area"></div>
       </div>
     </aside>
+
+    <!-- PETA + LEGENDA KANAN ATAS -->
+    <div class="kanvas-peta">
+      <div id="peta"></div>
+
+      <aside class="panel-mengambang panel-kanan" id="panel-layer">
+        <div class="panel-kepala">
+          <h2>Legenda &amp; Atribut</h2>
+          <button class="tombol-lipat" id="tombol-lipat" title="Sembunyikan panel" aria-expanded="true">−</button>
+        </div>
+
+        <div class="panel-isi">
+
+          <!-- LEGENDA (di atas) -->
+          <h3 class="judul-kecil">Legenda</h3>
+          <div class="kontrol-layer">
+            <label>
+              <input type="checkbox" value="pohon" checked>
+              <span class="simbol simbol-ikon" data-ikon="pohon"></span>
+              Pohon <span class="jumlah" id="jumlah-pohon"></span>
+            </label>
+
+            <label>
+              <input type="checkbox" value="sampah" checked>
+              <span class="simbol simbol-ikon" data-ikon="sampah"></span>
+              Tempat sampah <span class="jumlah" id="jumlah-sampah"></span>
+            </label>
+
+            <label>
+              <input type="checkbox" value="jalan" checked>
+              <span class="simbol simbol-garis" data-warna="jalanUtama"></span>
+              Jalan permukiman <span class="jumlah" id="jumlah-jalan"></span>
+            </label>
+            <div class="legenda-sub">
+              <span class="simbol simbol-garis" data-warna="jalanUtama"></span> Jalur Utama
+            </div>
+            <div class="legenda-sub">
+              <span class="simbol simbol-garis tipis" data-warna="jalanLokal"></span> Jalur Lokal
+            </div>
+
+            <label>
+              <input type="checkbox" value="area" checked>
+              <span class="simbol simbol-area" data-warna="area"></span>
+              Area permukiman <span class="jumlah" id="jumlah-area"></span>
+            </label>
+            <!-- Daftar warna tiap area (diisi JavaScript, bisa diklik) -->
+            <div class="daftar-area" id="daftar-area"></div>
+            <select id="pilih-area" class="pilih-area" aria-label="Pilih area permukiman">
+              <option value="">Semua area (tampilkan semuanya)</option>
+            </select>
+          </div>
+
+          <!-- ATRIBUT (di bawah): khusus ruas jalan -->
+          <h3 class="judul-kecil">Atribut</h3>
+          <div class="atribut kosong" id="atribut"></div>
+
+          <p class="sumber">Sumber data: survei lapangan kelompok dan OpenStreetMap (jalan).
+             Peta dasar: OpenStreetMap.</p>
+        </div>
+      </aside>
+    </div>
+
   </div>
 
-  <!-- ===== SCRIPT (selalu di paling bawah body) ===== -->
-  <!-- Popup: disiapkan di sini, lalu dipindahkan ke peta oleh JavaScript -->
+  <!-- Popup (khusus titik): disiapkan di sini, dipindahkan ke peta oleh JavaScript -->
   <div id="popup" class="popup">
     <button class="popup-tutup" title="Tutup">&times;</button>
     <div class="popup-isi"></div>

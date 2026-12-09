@@ -1,17 +1,51 @@
 /* =========================================================
-   data.js — MENGAMBIL DATA (VERSI DATABASE)
-   Membaca file database SQLite langsung di browser memakai sql.js.
-
-   Aturan di CONFIG.data:
-   - nilai berakhiran ".geojson" -> dibaca sebagai file GeoJSON
-   - nilai lainnya              -> dianggap NAMA TABEL di database
+   data.js — MENGAMBIL DATA DARI DATABASE SQLITE
+   Database dibaca langsung di browser memakai sql.js.
+   Setiap sumber data = satu perintah SQL di objek QUERY.
    ========================================================= */
 
 const formatGeoJSON = new ol.format.GeoJSON();
 
-// Lokasi file database dan versi sql.js
-const ALAMAT_DATABASE = "data/database_pemukiman_fix.db";
+const ALAMAT_DATABASE = "data/sig_pekanbaru.sqlite";
 const VERSI_SQLJS = "1.17.0";
+
+/* ---------- Perintah SQL untuk tiap sumber data ----------
+   Aturan: kolom "id" = nomor unik objek.
+   Kolom "geom_geojson" = bentuk poligon/garis; kalau tidak ada,
+   objek dianggap titik dari kolom "lon" dan "lat". */
+
+const QUERY = {
+  area: `
+    SELECT v.blok_id AS id, v.*, b.luas_resmi_km2
+    FROM v_peta_blok v JOIN blok b ON b.blok_id = v.blok_id
+    ORDER BY v.peringkat`,
+
+  jalan: `
+    SELECT j.jalan_id AS id, j.nama_jalan, j.jenis_osm, j.kelas_jalan, j.panjang_m,
+           b.nama_blok, j.geom_geojson
+    FROM jalan j JOIN blok b ON b.blok_id = j.blok_id`,
+
+  pohon: `
+    SELECT p.pohon_id AS id, p.nama, b.nama_blok, p.lat, p.lon
+    FROM titik_pohon p JOIN blok b ON b.blok_id = p.blok_id`,
+
+  sampah: `
+    SELECT s.sampah_id AS id, s.nama, b.nama_blok, s.kategori, s.jalan_terdekat,
+           s.jarak_ke_jalan_m, s.status_akses, s.lat, s.lon
+    FROM titik_sampah s JOIN blok b ON b.blok_id = s.blok_id`,
+};
+QUERY.hasil = QUERY.area; // peta indeks memakai data yang sama dengan area
+
+// Tiga jarak buffer memakai perintah yang sama, hanya angka radiusnya berbeda
+for (const radius of [100, 200, 300]) {
+  QUERY["buffer" + radius] = `
+    SELECT c.blok_id AS id, b.nama_blok, c.radius_m, c.luas_cakup_km2,
+           c.persen_cakupan, c.geom_geojson
+    FROM cakupan_buffer c JOIN blok b ON b.blok_id = c.blok_id
+    WHERE c.radius_m = ` + radius;
+}
+
+/* ---------- Membuka database ---------- */
 
 // Database cukup diunduh SEKALI, lalu dipakai bersama oleh semua layer
 let janjiDatabase = null;
@@ -19,11 +53,9 @@ let janjiDatabase = null;
 function bukaDatabase() {
   if (!janjiDatabase) {
     janjiDatabase = (async () => {
-      // Siapkan mesin SQLite (file .wasm diambil dari CDN)
       const SQL = await initSqlJs({
         locateFile: (file) => "https://cdn.jsdelivr.net/npm/sql.js@" + VERSI_SQLJS + "/dist/" + file,
       });
-      // Unduh file database
       const respon = await fetch(ALAMAT_DATABASE);
       if (!respon.ok) throw new Error("Gagal memuat database " + ALAMAT_DATABASE);
       const isiFile = new Uint8Array(await respon.arrayBuffer());
@@ -33,41 +65,44 @@ function bukaDatabase() {
   return janjiDatabase;
 }
 
-// Membaca satu tabel lalu mengubahnya menjadi GeoJSON FeatureCollection.
-// Kolom "geometry" di database berisi teks GeoJSON (EPSG:4326).
-async function bacaTabel(namaTabel) {
+// Menjalankan satu perintah SQL lalu mengubah hasilnya menjadi GeoJSON FeatureCollection
+async function bacaQuery(sql) {
   const db = await bukaDatabase();
-  const hasil = db.exec('SELECT * FROM "' + namaTabel + '"')[0];
+  const hasil = db.exec(sql)[0];
   if (!hasil) return { type: "FeatureCollection", features: [] };
 
   const features = hasil.values.map((baris) => {
     const atribut = {};
     hasil.columns.forEach((kolom, i) => { atribut[kolom] = baris[i]; });
-    const geometri = JSON.parse(atribut.geometry);
-    delete atribut.geometry;
+
+    let geometri;
+    if (atribut.geom_geojson) {
+      geometri = JSON.parse(atribut.geom_geojson);
+      delete atribut.geom_geojson;
+    } else {
+      geometri = { type: "Point", coordinates: [atribut.lon, atribut.lat] };
+      delete atribut.lon;
+      delete atribut.lat;
+    }
     return { type: "Feature", id: atribut.id, properties: atribut, geometry: geometri };
   });
   return { type: "FeatureCollection", features: features };
 }
 
-// Dipakai oleh semua halaman. Bentuk hasilnya sama persis dengan versi GeoJSON.
-async function ambilData(sumber) {
-  let geojson;
-  if (sumber.endsWith(".geojson")) {
-    const respon = await fetch(sumber);
-    if (!respon.ok) throw new Error("Gagal memuat " + sumber + " (status " + respon.status + ")");
-    geojson = await respon.json();
-  } else {
-    geojson = await bacaTabel(sumber);
-  }
+// Dipakai oleh semua halaman. Hasilnya objek peta (EPSG:3857) siap dipasang di layer.
+async function ambilData(kunci) {
+  const sql = QUERY[kunci];
+  if (!sql) throw new Error("Sumber data tidak dikenal: " + kunci);
+  const geojson = await bacaQuery(sql);
   return formatGeoJSON.readFeatures(geojson, {
     dataProjection: "EPSG:4326",
     featureProjection: "EPSG:3857",
   });
 }
 
-/* Menyusun isi popup dari atribut sebuah objek (sama seperti sebelumnya) */
-function isiPopup(judul, feature, daftarKolom) {
+/* ---------- Tabel atribut (dipakai popup dan panel Atribut) ---------- */
+
+function tabelAtribut(feature, daftarKolom) {
   let baris = "";
   for (const kolom of daftarKolom) {
     let nilai = feature.get(kolom);
@@ -76,5 +111,9 @@ function isiPopup(judul, feature, daftarKolom) {
     const label = CONFIG.label[kolom] || kolom;
     baris += "<tr><th>" + label + "</th><td>" + nilai + "</td></tr>";
   }
-  return "<h3>" + judul + "</h3><table>" + baris + "</table>";
+  return '<table class="tabel-atribut">' + baris + "</table>";
+}
+
+function isiPopup(judul, feature, daftarKolom) {
+  return "<h3>" + judul + "</h3>" + tabelAtribut(feature, daftarKolom);
 }

@@ -1,33 +1,42 @@
 /* =========================================================
-   style.css — TAMPILAN SELURUH WEBSITE
-   Bagian 1: dasar, menu, Beranda, footer
+   style.css — TAMPILAN SELURUH WEBSITE (TEMA LINGKUNGAN)
+   1. Dasar, menu, Beranda, footer
+   2. Halaman peta (sidebar kiri + peta + legenda kanan)
+   3. Daftar layer dan legenda
+   4. Atribut dan popup
+   5. Halaman analisis (sidebar tabel + peta)
    ========================================================= */
 
-/* ---------- Variabel warna ---------- */
+/* ---------- 1. DASAR ---------- */
 :root {
-  --hijau-tua: #1f4d36;
-  --hijau: #2f6f4f;
-  --hijau-muda: #e8f2ec;
-  --teks: #1f2a24;
-  --abu: #5b6660;
-  --garis: #d7e0da;
+  --biru-tua: #174a8b;
+  --biru: #2a6fbb;
+  --biru-muda: #e8f2fb;
+  --biru-langit: #cfe5f7;
+  --daun: #4aa84a;
+  --daun-tua: #2f7d3a;
+  --daun-muda: #eaf6e7;
+  --teks: #1d2b3a;
+  --abu: #5a6b7b;
+  --garis: #d4e2ef;
   --putih: #ffffff;
-  --radius: 10px;
+  --radius: 14px;
+  --font-judul: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --font-isi: "Nunito", "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-/* ---------- Dasar ---------- */
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--font-isi);
   color: var(--teks);
-  background: #f7faf8;
+  background: #f6fafe;
   line-height: 1.6;
 }
 
 h1, h2, h3 { line-height: 1.25; }
-a { color: var(--hijau); }
+a { color: var(--biru); }
 
 /* ---------- Menu atas ---------- */
 .navbar {
@@ -36,56 +45,87 @@ a { color: var(--hijau); }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 24px;
-  background: var(--hijau-tua);
-  color: var(--putih);
+  padding: 10px 24px;
+  background: var(--putih);
+  border-bottom: 1px solid var(--garis);
+  box-shadow: 0 2px 10px rgba(23, 74, 139, 0.06);
 }
-.navbar .logo { font-weight: 700; font-size: 1.05rem; }
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-judul);
+  font-size: 1.35rem;
+  color: var(--biru-tua);
+}
+.daun-logo { width: 26px; height: 26px; }
 .navbar nav a {
-  color: var(--putih);
+  display: inline-block;
+  margin-left: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  color: var(--biru-tua);
+  font-weight: 600;
   text-decoration: none;
-  margin-left: 18px;
-  padding-bottom: 2px;
-  opacity: 0.85;
 }
-.navbar nav a:hover,
-.navbar nav a.aktif {
-  opacity: 1;
-  border-bottom: 2px solid #9fd5b3;
-}
+.navbar nav a:hover { background: var(--biru-muda); }
+.navbar nav a.aktif { background: var(--biru); color: var(--putih); }
 
 /* ---------- Bagian judul besar (Beranda) ---------- */
 .hero {
-  padding: 64px 24px;
-  text-align: center;
-  background: linear-gradient(135deg, var(--hijau-tua), var(--hijau));
-  color: var(--putih);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 24px;
 }
-.hero h1 { font-size: 2.1rem; margin: 0 0 12px; }
-.hero p { max-width: 720px; margin: 0 auto 24px; opacity: 0.92; }
+.hero-teks h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 2.8rem;
+  color: var(--biru);
+}
+.hero-teks h1 span { display: block; color: var(--daun-tua); }
+.hero-teks p { max-width: 520px; margin: 0 0 22px; color: var(--abu); }
+.hero-gambar svg { width: 100%; height: auto; display: block; }
+
+/* Latar biru muda lebar di belakang hero */
+body:not(.halaman-peta) .hero { position: relative; }
+body:not(.halaman-peta) .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  background: linear-gradient(135deg, #ffffff 0%, var(--biru-muda) 55%, var(--biru-langit) 100%);
+}
 
 .tombol {
   display: inline-block;
-  padding: 10px 22px;
+  padding: 10px 24px;
   border-radius: 999px;
-  background: var(--putih);
-  color: var(--hijau-tua);
-  font-weight: 600;
-  text-decoration: none;
-  margin: 4px;
-}
-.tombol.garis {
-  background: transparent;
+  background: var(--biru-tua);
   color: var(--putih);
-  border: 1.5px solid var(--putih);
+  font-weight: 700;
+  text-decoration: none;
+  margin: 4px 8px 4px 0;
+  border: 2px solid var(--biru-tua);
 }
+.tombol:hover { background: var(--biru); border-color: var(--biru); }
+.tombol.garis { background: transparent; color: var(--biru-tua); }
+.tombol.garis:hover { background: var(--biru-muda); }
 
 /* ---------- Isi utama ---------- */
 .konten { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
 .konten section { margin-bottom: 40px; }
 .konten h2 {
-  color: var(--hijau-tua);
-  border-left: 5px solid var(--hijau);
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--biru-tua);
+  border-left: 6px solid var(--daun);
   padding-left: 12px;
 }
 
@@ -99,95 +139,143 @@ a { color: var(--hijau); }
   border: 1px solid var(--garis);
   border-radius: var(--radius);
   padding: 18px;
+  box-shadow: 0 3px 12px rgba(23, 74, 139, 0.06);
 }
-.kartu h3 { margin-top: 0; color: var(--hijau-tua); }
-.kartu .angka { font-size: 2rem; font-weight: 700; color: var(--hijau); }
+.kartu h3 {
+  margin-top: 0;
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--biru-tua);
+}
+.kartu .angka {
+  font-family: var(--font-judul);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: var(--daun-tua);
+}
 
-/* ---------- Bagian bawah ---------- */
 footer {
   text-align: center;
   padding: 24px;
   color: var(--abu);
   font-size: 0.9rem;
   border-top: 1px solid var(--garis);
+  background: var(--putih);
 }
 
-/* ---------- Layar HP (lebar 768px ke bawah) ---------- */
 @media (max-width: 768px) {
-  .navbar nav a { margin-left: 0; margin-right: 14px; }
-  .hero h1 { font-size: 1.5rem; }
+  .navbar nav a { margin-left: 0; margin-right: 4px; }
+  .hero { grid-template-columns: 1fr; padding-top: 28px; }
+  .hero-teks h1 { font-size: 2.1rem; }
+  .hero-gambar { max-width: 360px; margin: 0 auto; }
 }
 
 
-/* =========================================================
-   Bagian 2: halaman peta (peta penuh + panel mengambang)
-   ========================================================= */
-
-/* Halaman peta setinggi layar: menu di atas, peta mengisi sisanya */
+/* ---------- 2. HALAMAN PETA ---------- */
 .halaman-peta {
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.wadah-peta { position: relative; flex: 1; min-height: 0; }
+
+/* Baris: [sidebar kiri] [peta] */
+.wadah-peta { position: relative; flex: 1; min-height: 0; display: flex; }
+
+/* Area peta (tempat #peta dan panel kanan) */
+.kanvas-peta { position: relative; flex: 1; min-width: 0; min-height: 0; }
 .wadah-peta #peta { position: absolute; inset: 0; }
 
-/* Panel yang melayang di kanan atas peta */
+/* BARU: peta dasar halaman peta dibuat abu-abu pudar supaya warna area terbaca jelas */
+.halaman-peta .peta-dasar { filter: grayscale(1) contrast(0.85) brightness(1.08); opacity: 0.7; }
+
+/* Panel melayang. Bawaan: kanan atas */
 .panel-mengambang {
   position: absolute;
   top: 14px;
   right: 14px;
   z-index: 10;
-  width: 280px;
+  width: 290px;
   max-height: calc(100% - 28px);
   overflow-y: auto;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 14px;
-  box-shadow: 0 8px 28px rgba(20, 40, 30, 0.22);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(23, 74, 139, 0.22);
 }
+.panel-mengambang.panel-kanan { left: auto; right: 14px; width: 320px; }
+
 .panel-kepala {
   position: sticky;
   top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px 10px 16px;
-  background: var(--hijau-tua);
+  background: var(--biru-tua);
   color: var(--putih);
 }
-.panel-kepala h2 { margin: 0; font-size: 0.95rem; letter-spacing: 0.3px; }
+.panel-kepala h2 { margin: 0; font-family: var(--font-judul); font-weight: 400; font-size: 1.2rem; }
 
 .tombol-lipat {
   width: 28px; height: 28px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.18);
   color: var(--putih);
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
 }
-.tombol-lipat:hover { background: rgba(255, 255, 255, 0.3); }
+.tombol-lipat:hover { background: rgba(255, 255, 255, 0.34); }
 
 .panel-isi { padding: 8px 14px 14px; }
 .panel-mengambang.terlipat .panel-isi { display: none; }
 
-/* Bagian Info di bawah legenda */
-.info-wilayah { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--garis); }
-.info-wilayah h3 {
-  margin: 0 0 4px;
-  font-size: 0.75rem;
-  color: var(--hijau);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-}
-.info-wilayah p { margin: 0 0 6px; font-size: 0.82rem; line-height: 1.5; }
-.info-wilayah .sumber { color: var(--abu); font-size: 0.75rem; }
+.sumber { margin: 12px 0 0; color: var(--abu); font-size: 0.75rem; line-height: 1.45; }
 
-/* Tombol zoom OpenLayers disesuaikan dengan tema */
+/* SIDEBAR KIRI (info area + peringkat). Lebar 0 saat tertutup; saat terbuka peta ikut tergeser */
+.bar-kiri {
+  flex: none;
+  width: 0;
+  overflow: hidden;
+  background: var(--putih);
+  border-right: 1px solid var(--garis);
+  box-shadow: 4px 0 18px rgba(23, 74, 139, 0.15);
+  transition: width 0.3s ease;
+  z-index: 11;
+}
+.bar-kiri.terbuka { width: 360px; }
+.bar-dalam { width: 360px; height: 100%; overflow-y: auto; }
+
+/* Kartu peringkat di bagian atas sidebar */
+.kartu-peringkat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--biru-muda);
+  border-radius: 14px;
+}
+.no-peringkat { text-align: center; min-width: 78px; color: var(--biru-tua); line-height: 1.1; }
+.no-peringkat span,
+.no-peringkat small { display: block; font-size: 0.75rem; color: var(--abu); }
+.no-peringkat b { font-family: var(--font-judul); font-size: 2.8rem; font-weight: 400; }
+.lencana-kat {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1f1f1f;
+}
+.ket-peringkat { font-size: 0.9rem; line-height: 1.6; }
+
+/* Tombol zoom OpenLayers */
 .ol-zoom { top: 14px; left: 14px; background: none; }
 .ol-zoom .ol-zoom-in,
 .ol-zoom .ol-zoom-out {
@@ -195,41 +283,65 @@ footer {
   margin: 0 0 6px;
   border-radius: 10px;
   background: var(--putih);
-  color: var(--hijau-tua);
+  color: var(--biru-tua);
   font-size: 1.2rem;
-  box-shadow: 0 2px 8px rgba(20, 40, 30, 0.2);
+  box-shadow: 0 2px 8px rgba(23, 74, 139, 0.25);
 }
 .ol-zoom .ol-zoom-in:hover,
-.ol-zoom .ol-zoom-out:hover { background: var(--hijau-muda); }
+.ol-zoom .ol-zoom-out:hover { background: var(--biru-muda); }
+/* Di halaman peta, legenda ada di kanan atas, jadi tombol zoom di kanan bawah */
+.halaman-peta .ol-zoom { top: auto; left: auto; right: 14px; bottom: 48px; }
 
-/* Di HP: panel sedikit lebih kecil */
 @media (max-width: 768px) {
-  .panel-mengambang { top: 10px; right: 10px; width: 260px; max-height: calc(100% - 20px); }
+  .panel-mengambang { top: 10px; right: 10px; width: 262px; max-height: calc(100% - 20px); }
+  .panel-mengambang.panel-kanan { right: 10px; width: 262px; }
+
+  /* Di HP, sidebar muncul di ATAS peta */
+  .wadah-peta { flex-direction: column; }
+  .bar-kiri {
+    width: auto;
+    height: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--garis);
+    transition: height 0.3s ease;
+  }
+  .bar-kiri.terbuka { width: auto; height: 45%; }
+  .bar-dalam { width: auto; }
 }
 
 
-/* =========================================================
-   Bagian 3: daftar layer dan legenda
-   ========================================================= */
+/* ---------- 3. DAFTAR LAYER DAN LEGENDA ---------- */
+.judul-kecil {
+  margin: 12px 0 6px;
+  font-size: 0.75rem;
+  color: var(--biru);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.panel-isi .judul-kecil:first-child { margin-top: 4px; }
 
 .kontrol-layer label {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 7px 4px;
+  padding: 6px 4px;
   cursor: pointer;
   font-size: 0.93rem;
 }
 .kontrol-layer .jumlah { color: var(--abu); font-size: 0.85rem; }
 
-/* Simbol legenda (warnanya diisi oleh JavaScript dari CONFIG) */
 .simbol { display: inline-block; flex-shrink: 0; }
-
+.simbol-ikon {
+  width: 22px; height: 22px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
 .simbol-titik {
   width: 13px; height: 13px;
-  border-radius: 50%;                 /* kotak menjadi lingkaran */
+  border-radius: 50%;
   border: 1.5px solid #fff;
-  box-shadow: 0 0 0 1px #999;         /* garis tipis abu-abu di luar garis putih */
+  box-shadow: 0 0 0 1px #999;
 }
 .simbol-kotak {
   width: 12px; height: 12px;
@@ -242,11 +354,11 @@ footer {
   width: 22px; height: 15px;
   border: 2px solid;
   border-radius: 3px;
-  background: rgba(47, 111, 79, 0.15);  /* sama dengan isi poligon di peta */
+  background: rgba(47, 111, 79, 0.15);
 }
 
 .legenda-sub {
-  margin-left: 30px;
+  margin-left: 32px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -254,10 +366,67 @@ footer {
   color: var(--abu);
 }
 
+/* BARU: daftar warna tiap area di legenda (bisa diklik) */
+.daftar-area { display: flex; flex-wrap: wrap; gap: 5px 6px; margin: 0 0 8px; }
+.item-area {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 6px;
+  border: 1.5px solid var(--garis);
+  border-radius: 999px;
+  background: var(--putih);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.item-area:hover { border-color: var(--biru); }
+.item-area.aktif { background: var(--biru-muda); border-color: var(--biru-tua); font-weight: 700; }
+.kotak-warna { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; }
 
-/* =========================================================
-   Bagian 4: popup
-   ========================================================= */
+/* Dropdown area */
+.pilih-area {
+  width: 100%;
+  margin: 2px 0 4px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--garis);
+  border-radius: 10px;
+  background: var(--putih);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 0.9rem;
+}
+.pilih-area:focus { outline: 2px solid var(--biru); outline-offset: 1px; }
+
+
+/* ---------- 4. ATRIBUT DAN POPUP ---------- */
+.atribut {
+  background: var(--biru-muda);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.atribut.kosong { color: var(--abu); }
+.atribut h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--biru-tua);
+}
+
+/* Tabel atribut (dipakai di panel Atribut, sidebar kiri, dan popup) */
+.tabel-atribut { border-collapse: collapse; font-size: 0.85rem; width: 100%; }
+.tabel-atribut th {
+  text-align: left;
+  color: var(--abu);
+  font-weight: 600;
+  padding: 2px 10px 2px 0;
+  vertical-align: top;
+}
+.tabel-atribut td { padding: 2px 0; }
 
 .popup {
   position: relative;
@@ -268,8 +437,6 @@ footer {
   min-width: 220px;
   max-width: 300px;
 }
-
-/* Segitiga kecil di bawah popup, menunjuk ke titik yang diklik */
 .popup::after {
   content: "";
   position: absolute;
@@ -280,23 +447,13 @@ footer {
   border-bottom: 0;
   border-top-color: var(--putih);
 }
-
 .popup h3 {
   margin: 0 24px 6px 0;
-  font-size: 1rem;
-  color: var(--hijau-tua);
+  font-family: var(--font-judul);
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--biru-tua);
 }
-.popup table { border-collapse: collapse; font-size: 0.85rem; width: 100%; }
-.popup th {
-  text-align: left;
-  color: var(--abu);
-  font-weight: 500;
-  padding: 2px 10px 2px 0;
-  vertical-align: top;
-  white-space: nowrap;
-}
-.popup td { padding: 2px 0; }
-
 .popup-tutup {
   position: absolute;
   top: 4px;
@@ -311,27 +468,27 @@ footer {
 .popup-tutup:hover { color: var(--teks); }
 
 
-/* =========================================================
-   Bagian 5: halaman hasil analisis
-   ========================================================= */
-.peta-analisis { height: 72vh; min-height: 420px; }
-
-.judul-kecil {
-  margin: 12px 0 6px;
-  font-size: 0.75rem;
-  color: var(--hijau);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+/* ---------- 5. HALAMAN ANALISIS ---------- */
+/* Layar pertama dibagi dua: sidebar tabel di kiri, peta di kanan.
+   Angka 76px = perkiraan tinggi menu atas; ubah kalau di layarmu ada sisa/kurang. */
+.peta-analisis {
+  height: calc(100vh - 76px);
+  min-height: 520px;
+  flex: none;
+  border-bottom: 1px solid var(--garis);
 }
-.panel-isi .judul-kecil:first-child { margin-top: 4px; }
+.bar-analisis { width: 500px; }
+.bar-analisis .bar-dalam { width: 500px; }
+.bar-analisis .panel-isi { padding: 10px 12px 16px; }
+.bar-analisis .keterangan { margin: 0 0 8px; }
+.bar-analisis .area-terpilih { margin-bottom: 4px; }
 
 .legenda-kat { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; margin: 4px 2px; }
 .simbol-kategori { width: 22px; height: 15px; border-radius: 3px; border: 1.5px solid #fff; box-shadow: 0 0 0 1px #bbb; }
 
-/* Pilihan buffer berupa tombol kecil berjejer */
 .pilihan-buffer { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
 .pilihan-buffer label { cursor: pointer; }
-.pilihan-buffer input { position: absolute; opacity: 0; }   /* radio asli disembunyikan */
+.pilihan-buffer input { position: absolute; opacity: 0; }
 .pilihan-buffer span {
   display: inline-block;
   padding: 3px 9px;
@@ -340,16 +497,17 @@ footer {
   font-size: 0.8rem;
   background: var(--putih);
 }
-.pilihan-buffer label:hover span { border-color: var(--hijau); }
+.pilihan-buffer label:hover span { border-color: var(--biru); }
 .pilihan-buffer input:checked + span {
-  background: var(--hijau-tua);
-  border-color: var(--hijau-tua);
+  background: var(--biru-tua);
+  border-color: var(--biru-tua);
   color: var(--putih);
 }
-.pilihan-buffer input:focus-visible + span { outline: 2px solid var(--hijau); outline-offset: 2px; }
+.pilihan-buffer input:focus-visible + span { outline: 2px solid var(--biru); outline-offset: 2px; }
 
 .simbol-buffer { width: 22px; height: 15px; border: 1.5px dashed; border-radius: 3px; background: rgba(59, 130, 196, 0.2); }
 
+/* Kotak catatan kuning (halaman analisis dan "Indikator terendah" di sidebar halaman peta) */
 .catatan {
   margin: 8px 0 0;
   background: #fff8e1;
@@ -360,7 +518,7 @@ footer {
   line-height: 1.5;
 }
 .area-terpilih {
-  background: var(--hijau-muda);
+  background: var(--daun-muda);
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 0.85rem;
@@ -368,20 +526,39 @@ footer {
 }
 
 .konten-lebar { max-width: 1200px; }
-.keterangan { color: var(--abu); font-size: 0.9rem; margin-top: -6px; }
+.keterangan { color: var(--abu); font-size: 0.85rem; margin: 2px 0 8px; }
 
-.wadah-tabel { overflow-x: auto; background: var(--putih); border: 1px solid var(--garis); border-radius: var(--radius); }
-#tabel-indikator { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
-#tabel-indikator th,
-#tabel-indikator td { padding: 9px 10px; border-bottom: 1px solid var(--garis); text-align: right; white-space: nowrap; }
-#tabel-indikator th:first-child,
-#tabel-indikator td:first-child { text-align: left; }
-#tabel-indikator th { background: var(--hijau-muda); color: var(--hijau-tua); font-weight: 600; white-space: normal; vertical-align: bottom; line-height: 1.3; }
-#tabel-indikator tbody tr { cursor: pointer; }
-#tabel-indikator tbody tr:hover { background: #f1f7f3; }
-#tabel-indikator tbody tr.terpilih { background: #d9eee1; font-weight: 600; }
-.lencana { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #1f1f1f; font-weight: 600; font-size: 0.82rem; }
+/* Tabel indikator (diputar: baris = indikator, kolom = area) */
+.wadah-tabel { overflow-x: auto; background: var(--putih); border: 1px solid var(--garis); border-radius: 10px; }
+.tabel-ringkas { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+.tabel-ringkas th,
+.tabel-ringkas td { padding: 7px 5px; border-bottom: 1px solid var(--garis); text-align: right; }
+.tabel-ringkas tbody tr:last-child th,
+.tabel-ringkas tbody tr:last-child td { border-bottom: none; }
+.tabel-ringkas thead th {
+  background: var(--biru-muda);
+  color: var(--biru-tua);
+  font-weight: 700;
+  text-align: center;
+  vertical-align: bottom;
+  line-height: 1.2;
+}
+.tabel-ringkas thead th:first-child { text-align: left; }
+.tabel-ringkas tbody th { text-align: left; font-weight: 600; color: var(--abu); padding-right: 8px; line-height: 1.25; }
+.tabel-ringkas .sel-tengah { text-align: center; }
+.tabel-ringkas [data-id] { cursor: pointer; }
+.tabel-ringkas td[data-id]:hover,
+.tabel-ringkas thead th[data-id]:hover { background: #f1f7fd; }
+.tabel-ringkas .terpilih { background: var(--daun-muda); font-weight: 700; }
+.tabel-ringkas thead th.terpilih { color: var(--daun-tua); }
+
+.lencana { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #1f1f1f; font-weight: 700; font-size: 0.82rem; }
+.lencana-kecil { padding: 1px 6px; font-size: 0.72rem; }
 
 @media (max-width: 768px) {
-  .peta-analisis { height: 65vh; min-height: 360px; }
+  /* Di HP: tabel di atas (maks. setengah layar), peta di bawahnya */
+  .peta-analisis { height: auto; min-height: 0; flex-direction: column; }
+  .bar-analisis { width: auto; height: auto; max-height: 50vh; }
+  .bar-analisis .bar-dalam { width: auto; max-height: 50vh; }
+  .peta-analisis .kanvas-peta { flex: none; height: 65vh; min-height: 360px; }
 }

@@ -4,13 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beranda | WebGIS Kualitas Lingkungan Permukiman Pekanbaru</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ===== MENU ATAS (sama di ketiga halaman) ===== -->
   <header class="navbar">
-    <div class="logo">WebGIS Kualitas Lingkungan Permukiman</div>
+    <div class="logo">
+      <svg class="daun-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="#4aa84a"/><path d="M5 19c3-5 7-8 11-10" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      WebGIS Kualitas Lingkungan Permukiman
+    </div>
     <nav>
       <a href="index.html" class="aktif">Beranda</a>
       <a href="peta.html">Peta Persebaran</a>
@@ -20,11 +26,40 @@
 
   <!-- ===== BAGIAN JUDUL BESAR ===== -->
   <section class="hero">
-    <h1>Peta Indeks Kualitas Lingkungan Permukiman<br>Kota Pekanbaru</h1>
-    <p>WebGIS hasil survei dan analisis spasial persebaran area permukiman,
-       jalan lingkungan, pohon, dan tempat sampah di lima area permukiman Kota Pekanbaru.</p>
-    <a class="tombol" href="peta.html">Lihat Peta Persebaran</a>
-    <a class="tombol garis" href="analisis.html">Lihat Hasil Analisis</a>
+    <div class="hero-teks">
+      <h1>Peta Indeks Kualitas Lingkungan Permukiman <span>Kota Pekanbaru</span></h1>
+      <p>WebGIS hasil survei dan analisis spasial persebaran area permukiman,
+         jalan lingkungan, pohon, dan tempat sampah di lima area permukiman Kota Pekanbaru.</p>
+      <a class="tombol" href="peta.html">Lihat Peta Persebaran</a>
+      <a class="tombol garis" href="analisis.html">Lihat Hasil Analisis</a>
+    </div>
+
+    <!-- Ilustrasi bumi, rumah, dan tanaman (SVG, tanpa file gambar) -->
+    <div class="hero-gambar">
+      <svg viewBox="0 0 420 340" role="img" aria-label="Ilustrasi bumi dengan rumah dan tanaman">
+        <defs>
+          <path id="daun" d="M0 0C-20-28-14-62 0-84C14-62 20-28 0 0Z"/>
+        </defs>
+        <ellipse cx="215" cy="322" rx="185" ry="14" fill="#cfe5f7"/>
+        <circle cx="225" cy="188" r="120" fill="#2a6fbb"/>
+        <path d="M130 140c22-34 62-36 78-12s-6 44-34 50-58-4-44-38z" fill="#6cc04a"/>
+        <path d="M232 214c28-16 62-4 66 24s-28 44-56 34-26-40-10-58z" fill="#6cc04a"/>
+        <path d="M250 122c16-12 40-6 46 12s-10 28-32 26-26-24-14-38z" fill="#6cc04a"/>
+        <circle cx="190" cy="120" r="30" fill="#fff" fill-opacity="0.12"/>
+        <!-- rumah kecil -->
+        <rect x="168" y="262" width="44" height="34" fill="#ffffff"/>
+        <path d="M162 264l28-24 28 24z" fill="#e05252"/>
+        <rect x="184" y="276" width="12" height="20" fill="#174a8b"/>
+        <!-- tanaman kiri -->
+        <use href="#daun" fill="#4aa84a" transform="translate(52 326) rotate(-28) scale(1.1)"/>
+        <use href="#daun" fill="#2f7d3a" transform="translate(52 326) rotate(-2) scale(1.3)"/>
+        <use href="#daun" fill="#6cc04a" transform="translate(52 326) rotate(24) scale(1)"/>
+        <!-- tanaman kanan -->
+        <use href="#daun" fill="#6cc04a" transform="translate(372 326) rotate(-24) scale(1)"/>
+        <use href="#daun" fill="#2f7d3a" transform="translate(372 326) rotate(4) scale(1.25)"/>
+        <use href="#daun" fill="#4aa84a" transform="translate(372 326) rotate(30) scale(1.05)"/>
+      </svg>
+    </div>
   </section>
 
   <!-- ===== ISI UTAMA ===== -->
@@ -32,7 +67,7 @@
 
     <section>
       <h2>Latar Belakang</h2>
-      <!-- GANTI dengan ringkasan Bab I lapliveoran kelompok -->
+      <!-- GANTI dengan ringkasan Bab I laporan kelompok -->
       <p>Kualitas lingkungan permukiman dipengaruhi oleh ketersediaan sarana dasar seperti
          jalan lingkungan, vegetasi, dan fasilitas persampahan. Proyek ini memetakan sarana
          tersebut dari hasil survei lapangan, lalu menganalisisnya dengan Sistem Informasi
@@ -59,9 +94,9 @@
       <h2>Data yang Digunakan</h2>
       <div class="kartu-grid">
         <div class="kartu"><div class="angka">5</div>Area permukiman (poligon)</div>
-        <div class="kartu"><div class="angka">33</div>Ruas jalan (garis)</div>
-        <div class="kartu"><div class="angka">14</div>Pohon (titik)</div>
-        <div class="kartu"><div class="angka">18</div>Tempat sampah (titik)</div>
+        <div class="kartu"><div class="angka">486</div>Ruas jalan (garis, OpenStreetMap)</div>
+        <div class="kartu"><div class="angka">14</div>Pohon (titik, survei)</div>
+        <div class="kartu"><div class="angka">18</div>Tempat sampah (titik, survei)</div>
       </div>
       <p>Sistem koordinat data web: WGS 84 (EPSG:4326). Analisis jarak dan luas dihitung
          dalam WGS 84 / UTM Zona 47N (EPSG:32647).</p>
@@ -80,7 +115,8 @@
         </div>
         <div class="kartu">
           <h3>Indeks</h3>
-          Lima indikator diberi skor 1–3, dirata-rata, lalu dikelompokkan menjadi Baik, Sedang, atau Buruk.
+          Lima indikator dinormalisasi ke skala 0–1, dirata-rata dengan bobot sama, dikalikan 100,
+          lalu dikelompokkan menjadi Baik, Sedang, atau Buruk.
         </div>
       </div>
     </section>
@@ -90,7 +126,7 @@
   <!-- ===== BAGIAN BAWAH ===== -->
   <footer>
     Proyek Mata Kuliah Sistem Informasi Geografis · Kelompok 5 ·
-    Peta dasar © kontributor OpenStreetMap
+    Peta dasar dan data jalan © kontributor OpenStreetMap
   </footer>
 
 </body>

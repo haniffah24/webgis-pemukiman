@@ -1,8 +1,6 @@
 /* =========================================================
    analisis.js — HALAMAN HASIL ANALISIS
-   1. Peta indeks (warna per kategori)
-   2. Layer buffer tempat sampah (pilih 100/200/300 m)
-   3. Tabel indikator yang terhubung dengan peta
+   1. Gaya  2. Peta indeks + buffer  3. Panel  4. Tabel  5. Mulai
    ========================================================= */
 
 const W = CONFIG.warna;
@@ -14,13 +12,14 @@ function warnaTransparan(hex, alpha) {
   return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
 }
 
+// Area diwarnai menurut kategori indeks; yang dipilih diberi garis hitam tebal
 function gayaIndeks(feature, terpilih) {
-  const warna = W.kategori[feature.get("kat_indeks")] || "#cccccc";
+  const warna = W.kategori[feature.get("kategori_indeks")] || "#cccccc";
   return new ol.style.Style({
     stroke: new ol.style.Stroke({ color: terpilih ? "#111111" : "#ffffff", width: terpilih ? 4 : 2 }),
     fill: new ol.style.Fill({ color: warnaTransparan(warna, 0.6) }),
     text: new ol.style.Text({
-      text: feature.get("nama_area") + "\n" + feature.get("kat_indeks"),
+      text: feature.get("nama_blok") + "\n" + feature.get("kategori_indeks"),
       font: "bold 13px sans-serif",
       fill: new ol.style.Fill({ color: "#1f1f1f" }),
       stroke: new ol.style.Stroke({ color: "#ffffff", width: 3 }),
@@ -34,16 +33,13 @@ const gayaBuffer = new ol.style.Style({
 });
 
 const gayaSampah = new ol.style.Style({
-  image: new ol.style.RegularShape({
-    points: 4, radius: 6, angle: Math.PI / 4,
-    fill: new ol.style.Fill({ color: W.sampah }),
-    stroke: new ol.style.Stroke({ color: "#ffffff", width: 1.5 }),
-  }),
+  image: new ol.style.Icon({ src: ikonUrl("sampah"), scale: 0.8, anchor: [0.5, 0.9] }),
 });
 
 /* ---------- 2. PETA DAN LAYER ---------- */
 
-let areaTerpilih = null; // area yang sedang dipilih (untuk disorot)
+let areaTerpilih = null;
+let semuaArea = [];
 
 const layerIndeks = new ol.layer.Vector({
   source: new ol.source.Vector(),
@@ -58,10 +54,10 @@ const peta = new ol.Map({
   view: new ol.View({ center: ol.proj.fromLonLat(CONFIG.pusatPeta), zoom: CONFIG.zoomAwal }),
 });
 
-
+// Mengganti isi layer buffer (jarak "0" = tidak ditampilkan)
 async function gantiBuffer(jarak) {
   layerBuffer.getSource().clear();
-  if (jarak === "0") return; // pilihan "Tidak ditampilkan"
+  if (jarak === "0") return;
   const features = await ambilData(CONFIG.data["buffer" + jarak]);
   layerBuffer.getSource().addFeatures(features);
 }
@@ -73,21 +69,54 @@ document.getElementById("cek-sampah").addEventListener("change", (e) => {
   layerSampah.setVisible(e.target.checked);
 });
 
-/* ---------- 3. TABEL ---------- */
+// Zoom ke suatu bentuk; sisi kanan diberi jarak lebih lebar supaya tidak tertutup panel
+function zoomKe(extent, maxZoom) {
+  const desktop = window.innerWidth > 768;
+  peta.getView().fit(extent, { padding: [50, desktop ? 340 : 40, 50, 40], duration: 400, maxZoom: maxZoom || 18 });
+}
 
-// Kolom tabel: [nama kolom di data, judul kolom, jumlah desimal]
-const kolomTabel = [
-  ["nama_area", "Area", null],
-  ["jumlah_sampah", "Tempat sampah", 0],
-  ["jumlah_pohon", "Pohon", 0],
+/* ---------- 3. PANEL KANAN ---------- */
+
+// Warna legenda dari CONFIG
+document.querySelectorAll("[data-kategori]").forEach((el) => {
+  el.style.backgroundColor = W.kategori[el.dataset.kategori];
+});
+document.querySelectorAll("[data-warna]").forEach((el) => {
+  el.style.backgroundColor = W[el.dataset.warna];
+});
+document.querySelectorAll("[data-ikon]").forEach((el) => {
+  el.style.backgroundImage = 'url("' + ikonUrl(el.dataset.ikon) + '")';
+});
+
+// Tombol lipat
+const panel = document.getElementById("panel-layer");
+const tombolLipat = document.getElementById("tombol-lipat");
+
+function aturPanel(terlipat) {
+  panel.classList.toggle("terlipat", terlipat);
+  tombolLipat.textContent = terlipat ? "+" : "−";
+  tombolLipat.title = terlipat ? "Tampilkan panel" : "Sembunyikan panel";
+  tombolLipat.setAttribute("aria-expanded", String(!terlipat));
+}
+tombolLipat.addEventListener("click", () => aturPanel(!panel.classList.contains("terlipat")));
+if (window.innerWidth <= 768) aturPanel(true);
+
+/* ---------- 4. TABEL DI SIDEBAR KIRI ---------- */
+
+// Tabel diputar: baris = indikator, kolom = area (urut dari peringkat 1).
+// Baris: [nama kolom di data, judul baris, jumlah desimal]
+const barisTabel = [
+  ["peringkat", "Peringkat", 0],
+  ["indeks", "Indeks (0–100)", 1],
+  ["kategori_indeks", "Kategori", null],
+  ["jml_sampah", "Tempat sampah", 0],
+  ["jml_pohon", "Pohon", 0],
   ["jalan_km", "Jalan (km)", 2],
-  ["cakup_pct", "Cakupan buffer (%)", 1],
-  ["sampah_1000", "Sampah / 1.000 jiwa", 3],
-  ["pohon_km2", "Pohon / km²", 2],
-  ["jalan_km2", "Jalan km / km²", 2],
-  ["Kepadatan", "Kepadatan (jiwa/km²)", 0],
-  ["indeks", "Indeks", 2],
-  ["kat_indeks", "Kategori", null],
+  ["cakup_200m_pct", "Cakupan buffer 200 m (%)", 1],
+  ["sampah_per_1000_pddk", "Sampah / 1.000 jiwa", 3],
+  ["pohon_per_km2", "Pohon / km²", 2],
+  ["jalan_km_per_km2", "Jalan km / km²", 2],
+  ["kepadatan", "Kepadatan (jiwa/km²)", 0],
 ];
 
 function format(nilai, desimal) {
@@ -98,51 +127,73 @@ function format(nilai, desimal) {
 function isiTabel(features) {
   const thead = document.querySelector("#tabel-indikator thead");
   const tbody = document.querySelector("#tabel-indikator tbody");
-  thead.innerHTML = "<tr>" + kolomTabel.map((k) => "<th>" + k[1] + "</th>").join("") + "</tr>";
 
-  // urutkan dari indeks tertinggi
-  features.sort((a, b) => b.get("indeks") - a.get("indeks"));
-  for (const f of features) {
-    const tr = document.createElement("tr");
-    tr.dataset.id = f.getId();
-    tr.innerHTML = kolomTabel.map(([kolom, , des]) => {
-      if (kolom === "kat_indeks") {
+  // urutkan dari peringkat 1
+  features.sort((a, b) => a.get("peringkat") - b.get("peringkat"));
+
+  thead.innerHTML = "<tr><th>Indikator</th>" +
+    features.map((f) => '<th data-id="' + f.getId() + '">' + f.get("nama_blok") + "</th>").join("") + "</tr>";
+
+  tbody.innerHTML = barisTabel.map(([kolom, judul, des]) => {
+    const sel = features.map((f) => {
+      if (kolom === "kategori_indeks") {
         const kat = f.get(kolom);
-        return '<td><span class="lencana" style="background:' + W.kategori[kat] + '">' + kat + "</span></td>";
+        return '<td class="sel-tengah" data-id="' + f.getId() + '"><span class="lencana lencana-kecil" style="background:' +
+               W.kategori[kat] + '">' + kat + "</span></td>";
       }
-      return "<td>" + format(f.get(kolom), des) + "</td>";
+      return '<td data-id="' + f.getId() + '">' + format(f.get(kolom), des) + "</td>";
     }).join("");
-    tr.addEventListener("click", () => pilihArea(f, true));
-    tbody.appendChild(tr);
-  }
+    return "<tr><th>" + judul + "</th>" + sel + "</tr>";
+  }).join("");
 }
 
-// Menyorot area di peta DAN barisnya di tabel
+// Klik kolom mana pun di tabel = pilih area itu
+document.getElementById("tabel-indikator").addEventListener("click", (e) => {
+  const sel = e.target.closest("[data-id]");
+  if (!sel) return;
+  const f = semuaArea.find((a) => String(a.getId()) === sel.dataset.id);
+  if (f) pilihArea(f, true);
+});
+
+// Kotak "Area terpilih" di bawah tabel
+const elAreaTerpilih = document.getElementById("area-terpilih");
+
+function isiRingkasan(f) {
+  if (!f) {
+    elAreaTerpilih.textContent = "Klik area di peta atau di tabel.";
+    return;
+  }
+  elAreaTerpilih.innerHTML =
+    "<strong>" + f.get("nama_blok") + "</strong><br>" +
+    "Indeks: " + format(f.get("indeks"), 1) + " (" + f.get("kategori_indeks") + ")<br>" +
+    "Peringkat: " + f.get("peringkat") + " dari " + semuaArea.length + "<br>" +
+    "Indikator terendah: " + f.get("indikator_terendah");
+}
+
+// Menyorot area di peta, kolomnya di tabel, dan mengisi kotak "Area terpilih"
 function pilihArea(feature, zoomKeArea) {
   areaTerpilih = feature;
-  layerIndeks.changed(); // minta peta menggambar ulang gaya
-  document.querySelectorAll("#tabel-indikator tbody tr").forEach((tr) => {
-    tr.classList.toggle("terpilih", feature && tr.dataset.id == feature.getId());
+  layerIndeks.changed();
+  document.querySelectorAll("#tabel-indikator [data-id]").forEach((el) => {
+    el.classList.toggle("terpilih", !!feature && el.dataset.id === String(feature.getId()));
   });
-  if (feature && zoomKeArea) {
-    peta.getView().fit(feature.getGeometry().getExtent(), { padding: [60, 60, 60, 60], duration: 400, maxZoom: 16 });
-  }
+  isiRingkasan(feature);
+  if (feature && zoomKeArea) zoomKe(feature.getGeometry().getExtent(), 16);
 }
 
 peta.on("singleclick", (evt) => {
   const f = peta.forEachFeatureAtPixel(evt.pixel, (f) => f, { layerFilter: (l) => l === layerIndeks });
   pilihArea(f || null, false);
-  if (f) document.querySelector('#tabel-indikator tr[data-id="' + f.getId() + '"]').scrollIntoView({ block: "nearest" });
 });
 
-/* ---------- MULAI ---------- */
+/* ---------- 5. MULAI ---------- */
 
 async function mulai() {
   try {
-    const hasil = await ambilData(CONFIG.data.hasil);
-    layerIndeks.getSource().addFeatures(hasil);
+    semuaArea = await ambilData(CONFIG.data.hasil);
+    layerIndeks.getSource().addFeatures(semuaArea);
     layerSampah.getSource().addFeatures(await ambilData(CONFIG.data.sampah));
-    isiTabel(hasil);
+    isiTabel(semuaArea);
 
     // nyalakan buffer sesuai jarak yang dipakai di indeks
     const jarakAwal = String(CONFIG.bufferIndeks);
@@ -150,18 +201,10 @@ async function mulai() {
     document.getElementById("jarak-indeks").textContent = jarakAwal + " m";
     await gantiBuffer(jarakAwal);
 
-    peta.getView().fit(layerIndeks.getSource().getExtent(), { padding: [40, 40, 40, 40] });
+    zoomKe(layerIndeks.getSource().getExtent());
   } catch (err) {
     alert(err.message + "\nApakah kamu membuka lewat Live Server?");
     console.error(err);
   }
 }
 mulai();
-
-// warna legenda kategori dari CONFIG
-document.querySelectorAll("[data-kategori]").forEach((el) => {
-  el.style.backgroundColor = W.kategori[el.dataset.kategori];
-});
-document.querySelectorAll("[data-warna]").forEach((el) => {
-  el.style.backgroundColor = W[el.dataset.warna];
-});
