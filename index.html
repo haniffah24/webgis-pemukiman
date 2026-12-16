@@ -63,73 +63,77 @@
   </section>
 
   <!-- ===== ISI UTAMA ===== -->
-  <main class="konten">
+    <main class="konten konten-lebar">
 
     <section>
       <h2>Latar Belakang</h2>
-      <!-- GANTI dengan ringkasan Bab I laporan kelompok -->
-      <p>Kualitas lingkungan permukiman dipengaruhi oleh ketersediaan sarana dasar seperti
-         jalan lingkungan, vegetasi, dan fasilitas persampahan. Proyek ini memetakan sarana
-         tersebut dari hasil survei lapangan, lalu menganalisisnya dengan Sistem Informasi
-         Geografis untuk membandingkan kondisi antar-area permukiman.</p>
+      <div class="kartu kartu-teks">
+        <p>Kualitas lingkungan permukiman dipengaruhi oleh ketersediaan sarana dasar seperti
+           jalan lingkungan, vegetasi, dan fasilitas persampahan. Proyek ini memetakan sarana
+           tersebut dari hasil survei lapangan, lalu menganalisisnya dengan Sistem Informasi
+           Geografis untuk membandingkan kondisi antar-area permukiman.</p>
+      </div>
     </section>
 
     <section>
       <h2>Tujuan</h2>
-      <ul>
-        <li>Memetakan persebaran area permukiman, jalan lingkungan, pohon, dan tempat sampah.</li>
-        <li>Menganalisis jumlah, kerapatan, dan jangkauan objek lingkungan pada setiap area.</li>
-        <li>Membandingkan indikator lingkungan antar-area permukiman.</li>
-        <li>Menyusun Peta Indeks Kualitas Lingkungan Permukiman.</li>
-      </ul>
+      <div class="g-kartu">
+        <div class="kartu kartu-ikon"><span class="no-kartu">1</span><p>Memetakan persebaran area permukiman, jalan lingkungan, pohon, dan tempat sampah.</p></div>
+        <div class="kartu kartu-ikon"><span class="no-kartu">2</span><p>Menganalisis jumlah, kerapatan, dan jangkauan objek lingkungan pada setiap area.</p></div>
+        <div class="kartu kartu-ikon"><span class="no-kartu">3</span><p>Membandingkan indikator lingkungan antar-area permukiman.</p></div>
+        <div class="kartu kartu-ikon"><span class="no-kartu">4</span><p>Menyusun Peta Indeks Kualitas Lingkungan Permukiman.</p></div>
+      </div>
     </section>
 
     <section>
       <h2>Wilayah Penelitian</h2>
-      <p>Penelitian dilakukan pada lima area permukiman di Kota Pekanbaru, Provinsi Riau:
-         <strong>Limbungan Baru, Pesisir, Senapelan, Sukajadi, dan Suka Mulia</strong>.</p>
+      <div class="g-kartu g-lima">
+        <div class="kartu kartu-wilayah"><h3>Limbungan Baru</h3><p>20.824 jiwa</p></div>
+        <div class="kartu kartu-wilayah"><h3>Pesisir</h3><p>8.635 jiwa</p></div>
+        <div class="kartu kartu-wilayah"><h3>Senapelan</h3><p>38.633 jiwa</p></div>
+        <div class="kartu kartu-wilayah"><h3>Sukajadi</h3><p>48.614 jiwa</p></div>
+        <div class="kartu kartu-wilayah"><h3>Suka Mulia</h3><p>8.376 jiwa</p></div>
+      </div>
     </section>
 
     <section>
       <h2>Data yang Digunakan</h2>
-      <div class="kartu-grid">
+      <div class="g-kartu">
         <div class="kartu"><div class="angka">5</div>Area permukiman (poligon)</div>
         <div class="kartu"><div class="angka">486</div>Ruas jalan (garis, OpenStreetMap)</div>
         <div class="kartu"><div class="angka">14</div>Pohon (titik, survei)</div>
         <div class="kartu"><div class="angka">18</div>Tempat sampah (titik, survei)</div>
       </div>
-      <p>Sistem koordinat data web: WGS 84 (EPSG:4326). Analisis jarak dan luas dihitung
-         dalam WGS 84 / UTM Zona 47N (EPSG:32647).</p>
+      <div class="kartu kartu-teks" style="margin-top:16px">
+        <p>Sistem koordinat data web: WGS 84 (EPSG:4326). Analisis jarak dan luas dihitung
+           dalam WGS 84 / UTM Zona 47N (EPSG:32647).</p>
+      </div>
     </section>
 
     <section>
       <h2>Analisis yang Dilakukan</h2>
-      <div class="kartu-grid kartu-analisis">
-        <div class="kartu">
-          <h3>Spatial Join</h3>
-          Setelah data diproyeksikan ke UTM 47N, jumlah tempat sampah dan pohon dihitung per area
-          dengan Spatial Join (contains/within).
-        </div>
-        <div class="kartu">
-          <h3>Buffer Analysis</h3>
-          Buffer 200 m di sekitar tempat sampah (dissolve all) di-intersect dengan area untuk
-          menghitung persentase luas area yang terlayani.
-        </div>
-        <div class="kartu">
-          <h3>Panjang Jalan</h3>
-          Ruas jalan dipotong batas setiap area dengan Intersect, lalu panjangnya dijumlahkan
-          dengan Summary Statistics.
-        </div>
-        <div class="kartu">
-          <h3>Indeks Komposit</h3>
-          Lima indikator dinormalisasi min–max ke skala 0–1, digabung dengan bobot sama rata
-          (masing-masing 20%), sehingga setiap area mendapat skor 0 sampai 100.
-        </div>
-        <div class="kartu">
-          <h3>Klasifikasi dan Uji Sensitivitas</h3>
-          Skor dikelompokkan menjadi Buruk, Sedang, atau Baik dengan interval sama
-          (batas 33,34 dan 66,67). Hasilnya diuji dengan buffer 100/200/300 m dan bobot yang diubah.
-        </div>
+      <div class="g-kartu">
+        <div class="kartu kartu-teks"><h3>Spatial Join</h3><p>Jumlah tempat sampah dan pohon dihitung per area dengan Spatial Join (contains/within) setelah data diproyeksikan ke UTM 47N.</p></div>
+        <div class="kartu kartu-teks"><h3>Buffer Analysis</h3><p>Buffer 200 m di sekitar tempat sampah (dissolve all) di-intersect dengan area untuk menghitung persentase luas yang terlayani.</p></div>
+        <div class="kartu kartu-teks"><h3>Panjang Jalan</h3><p>Ruas jalan dipotong batas setiap area dengan Intersect, lalu panjangnya dijumlahkan dengan Summary Statistics.</p></div>
+        <div class="kartu kartu-teks"><h3>Indeks Komposit</h3><p>Lima indikator dinormalisasi min–max ke skala 0–1 dan digabung dengan bobot sama rata (20%), menghasilkan skor 0–100.</p></div>
+        <div class="kartu kartu-teks"><h3>Klasifikasi</h3><p>Skor dikelompokkan menjadi Buruk, Sedang, atau Baik dengan interval sama (batas 33,34 dan 66,67).</p></div>
+        <div class="kartu kartu-teks"><h3>Uji Sensitivitas</h3><p>Hasil diuji dengan buffer 100, 200, dan 300 m serta bobot yang diubah untuk melihat pengaruh asumsi.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Lima Indikator Penilaian</h2>
+      <div class="g-kartu g-lima">
+        <div class="kartu kartu-teks"><h3>Cakupan Sampah</h3><p>% luas area dalam buffer 200 m. Makin besar makin baik.</p></div>
+        <div class="kartu kartu-teks"><h3>Sampah / 1.000 Jiwa</h3><p>Tempat sampah per 1.000 penduduk. Makin besar makin baik.</p></div>
+        <div class="kartu kartu-teks"><h3>Kerapatan Pohon</h3><p>Pohon per km². Makin besar makin baik.</p></div>
+        <div class="kartu kartu-teks"><h3>Kerapatan Jalan</h3><p>Panjang jalan per km². Makin besar makin baik.</p></div>
+        <div class="kartu kartu-teks"><h3>Kepadatan Penduduk</h3><p>Jiwa per km², nilainya dibalik: makin padat makin buruk.</p></div>
+      </div>
+      <div class="kartu kartu-teks" style="margin-top:16px">
+        <p>Kategori bersifat <strong>relatif antar-lima area</strong>, bukan standar mutlak.
+           Data tidak mencakup kondisi pohon, kondisi jalan, atau drainase.</p>
       </div>
     </section>
 

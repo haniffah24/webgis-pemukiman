@@ -26,8 +26,8 @@ const CONFIG = {
 
   warna: {
     area:       "#2f6f4f",
-    jalanUtama: "#333333",
-    jalanLokal: "#666666",
+    jalanUtama: "#3b0764",   // ungu sangat tua
+    jalanLokal: "#5b21b6",   // ungu
     pohon:      "#2e9d3a",
     sampah:     "#b5651d",
     buffer:     "#3b82c4",

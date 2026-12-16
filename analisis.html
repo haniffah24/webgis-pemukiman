@@ -12,7 +12,6 @@
 </head>
 <body>
 
-  <!-- ===== MENU ATAS ===== -->
   <header class="navbar">
     <div class="logo">
       <svg class="daun-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="#4aa84a"/><path d="M5 19c3-5 7-8 11-10" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
@@ -25,112 +24,73 @@
     </nav>
   </header>
 
-  <!-- ===== SIDEBAR TABEL (kiri) + PETA INDEKS (kanan) ===== -->
-  <div class="wadah-peta peta-analisis" id="bagian-peta">
+  <main class="konten konten-lebar">
 
-    <!-- SIDEBAR KIRI: tabel indikator + area terpilih (selalu terbuka) -->
-    <aside class="bar-kiri bar-analisis" id="bar-tabel">
-      <div class="bar-dalam">
-        <div class="panel-kepala">
-          <h2>Tabel Indikator per Area</h2>
+    <div class="judul-halaman">
+      <h1>Hasil Analisis</h1>
+      <p>Indeks kualitas lingkungan lima area permukiman di Kota Pekanbaru (skala 0–100).
+         Kategori bersifat relatif antar-lima area, bukan standar mutlak.</p>
+    </div>
+
+    <section>
+      <div class="g-kartu" id="ringkasan"></div>
+    </section>
+
+    <section>
+      <h2>Peringkat Area</h2>
+      <div class="g-kartu g-area" id="kartu-area"></div>
+    </section>
+
+    <section>
+      <h2>Peta Indeks Kualitas Lingkungan</h2>
+      <div class="kartu kartu-peta">
+        <div class="peta-kecil">
+          <div id="peta"></div>
+          <div class="legenda-mini">
+            <b>Kategori indeks</b>
+            <div><i data-kategori="Baik"></i> Baik</div>
+            <div><i data-kategori="Sedang"></i> Sedang</div>
+            <div><i data-kategori="Buruk"></i> Buruk</div>
+          </div>
         </div>
-        <div class="panel-isi">
-          <p class="keterangan">Diurutkan dari peringkat 1. Klik kolom untuk melihat areanya di peta.</p>
-          <div class="wadah-tabel">
-            <table id="tabel-indikator" class="tabel-ringkas">
-              <thead></thead>
-              <tbody></tbody>
-            </table>
-          </div>
+        <p class="area-terpilih" id="area-terpilih"></p>
+      </div>
+    </section>
 
-          <h3 class="judul-kecil">Area terpilih</h3>
-          <div class="area-terpilih" id="area-terpilih">
-            Klik area di peta atau kolom di tabel.
-          </div>
+    <section>
+      <h2>Perbandingan Indikator</h2>
+      <div class="kartu">
+        <div class="wadah-tabel">
+          <table id="tabel-indikator" class="tabel-ringkas"><thead></thead><tbody></tbody></table>
         </div>
       </div>
-    </aside>
-
-    <!-- PETA + PANEL KANAN ATAS -->
-    <div class="kanvas-peta">
-      <div id="peta"></div>
-
-      <aside class="panel-mengambang panel-kanan" id="panel-layer">
-        <div class="panel-kepala">
-          <h2>Indeks Kualitas Lingkungan</h2>
-          <button class="tombol-lipat" id="tombol-lipat" title="Sembunyikan panel" aria-expanded="true">−</button>
-        </div>
-
-        <div class="panel-isi">
-          <h3 class="judul-kecil">Kategori indeks</h3>
-          <!-- Batas angka tiap kategori (skala 0–100) belum ada di database; tambahkan setelah dikonfirmasi anggota 2 -->
-          <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Baik"></span> Baik</div>
-          <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Sedang"></span> Sedang</div>
-          <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Buruk"></span> Buruk</div>
-
-          <h3 class="judul-kecil">Buffer tempat sampah</h3>
-          <div class="pilihan-buffer">
-            <label><input type="radio" name="buffer" value="0"><span>Tidak</span></label>
-            <label><input type="radio" name="buffer" value="100"><span>100 m</span></label>
-            <label><input type="radio" name="buffer" value="200"><span>200 m</span></label>
-            <label><input type="radio" name="buffer" value="300"><span>300 m</span></label>
-          </div>
-          <div class="kontrol-layer">
-            <div class="legenda-kat">
-              <span class="simbol simbol-buffer" data-warna="buffer"></span> Zona jangkauan
-            </div>
-            <label>
-              <input type="checkbox" id="cek-sampah" checked>
-              <span class="simbol simbol-ikon" data-ikon="sampah"></span> Titik tempat sampah
-            </label>
-          </div>
-          <p class="catatan">Indeks memakai buffer <strong id="jarak-indeks"></strong>.
-            Buffer menunjukkan jangkauan, bukan bukti langsung kualitas lingkungan.</p>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <!-- ===== TABEL DAN PENJELASAN ===== -->
-  <main class="konten konten-lebar">
-    <section>
-      <h2>Metode Penilaian</h2>
-
-      <h3>Metode utama</h3>
-      <ul>
-        <li><strong>Indeks komposit</strong> dari lima indikator; setiap area mendapat skor 0 sampai 100.</li>
-        <li><strong>Normalisasi min–max</strong> (skor 0 sampai 1) supaya indikator yang satuannya berbeda dapat digabung.</li>
-        <li><strong>Pembobotan sama rata</strong> (<em>equal weighting</em>): setiap indikator berbobot 20%.</li>
-        <li><strong>Klasifikasi tiga kelas</strong> (Buruk, Sedang, Baik) dengan interval sama, dengan batas 33,34 dan 66,67.</li>
-      </ul>
-
-      <h3>Teknik analisis spasial (ArcMap)</h3>
-      <ul>
-        <li><strong>Proyeksi ke UTM 47N</strong> agar jarak dan luas akurat (dalam meter).</li>
-        <li><strong>Spatial Join</strong> (<em>contains/within</em>): menghitung jumlah titik tempat sampah dan pohon di setiap area.</li>
-        <li><strong>Buffer 200 m</strong> (<em>dissolve all</em>) dan <strong>Intersect</strong>: menghitung persentase luas area yang terlayani tempat sampah (analisis jangkauan layanan).</li>
-        <li><strong>Intersect (garis)</strong> dan <strong>Summary Statistics</strong>: memotong ruas jalan per area lalu menjumlahkan panjangnya.</li>
-        <li><strong>Field Calculator</strong>: menghitung kepadatan (per penduduk dan per km²) serta skor normalisasi.</li>
-        <li><strong>Uji sensitivitas</strong>: buffer 100, 200, dan 300 m, serta bobot yang dibalik atau diubah.</li>
-      </ul>
-
-      <h3>Lima indikator</h3>
-      <ol>
-        <li><strong>Cakupan layanan sampah</strong>: persentase luas area dalam buffer 200 m. Semakin besar, semakin baik.</li>
-        <li><strong>Tempat sampah per 1.000 penduduk</strong>. Semakin besar, semakin baik.</li>
-        <li><strong>Pohon per km²</strong>. Semakin besar, semakin baik.</li>
-        <li><strong>Panjang jalan per km²</strong> (kerapatan jalan). Semakin besar, semakin baik.</li>
-        <li><strong>Kepadatan penduduk</strong>, nilainya dibalik karena semakin padat semakin buruk.</li>
-      </ol>
-
-      <p class="catatan">Kategori bersifat <strong>relatif antar-lima area</strong>, bukan standar mutlak.
-         Data tidak mencakup kondisi pohon, kondisi jalan, atau drainase.</p>
     </section>
+
+    <section>
+      <h2>Cakupan Buffer Tempat Sampah</h2>
+      <div class="kartu">
+        <p class="keterangan">Persentase luas area dalam jangkauan tempat sampah. Indeks memakai 200 m;
+           100 m dan 300 m menjadi pembanding (uji sensitivitas).</p>
+        <div class="wadah-tabel">
+          <table id="tabel-buffer" class="tabel-ringkas"><thead></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kesimpulan</h2>
+      <div class="g-kartu" id="kesimpulan"></div>
+    </section>
+
+    <section>
+      <h2>Saran</h2>
+      <div class="g-saran" id="saran"></div>
+    </section>
+
   </main>
 
   <footer>Peta dasar dan data jalan © kontributor OpenStreetMap</footer>
 
-  <!-- ===== SCRIPT ===== -->
   <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
   <script src="js/config.js"></script>

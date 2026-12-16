@@ -4,20 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peta Persebaran | WebGIS Kualitas Lingkungan Permukiman</title>
-
-  <!-- Font tema lingkungan (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <!-- CSS bawaan OpenLayers -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.11.0/ol.css">
-  <!-- CSS kita sendiri -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="halaman-peta">
 
-  <!-- ===== MENU ATAS ===== -->
   <header class="navbar">
     <div class="logo">
       <svg class="daun-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="#4aa84a"/><path d="M5 19c3-5 7-8 11-10" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
@@ -30,10 +25,8 @@
     </nav>
   </header>
 
-  <!-- ===== SIDEBAR KIRI + PETA ===== -->
   <div class="wadah-peta">
 
-    <!-- SIDEBAR KIRI: info area + peringkat (terbuka saat area diklik) -->
     <aside class="bar-kiri" id="bar-area" aria-hidden="true">
       <div class="bar-dalam">
         <div class="panel-kepala">
@@ -44,19 +37,16 @@
       </div>
     </aside>
 
-    <!-- PETA + LEGENDA KANAN ATAS -->
     <div class="kanvas-peta">
       <div id="peta"></div>
 
       <aside class="panel-mengambang panel-kanan" id="panel-layer">
         <div class="panel-kepala">
-          <h2>Legenda &amp; Atribut</h2>
+          <h2>Legenda &amp; Filter</h2>
           <button class="tombol-lipat" id="tombol-lipat" title="Sembunyikan panel" aria-expanded="true">−</button>
         </div>
 
         <div class="panel-isi">
-
-          <!-- LEGENDA (di atas) -->
           <h3 class="judul-kecil">Legenda</h3>
           <div class="kontrol-layer">
             <label>
@@ -88,16 +78,28 @@
               <span class="simbol simbol-area" data-warna="area"></span>
               Area permukiman <span class="jumlah" id="jumlah-area"></span>
             </label>
-            <!-- Daftar warna tiap area (diisi JavaScript, bisa diklik) -->
+            <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Baik"></span> Baik</div>
+            <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Sedang"></span> Sedang</div>
+            <div class="legenda-kat"><span class="simbol simbol-kategori" data-kategori="Buruk"></span> Buruk</div>
             <div class="daftar-area" id="daftar-area"></div>
-            <select id="pilih-area" class="pilih-area" aria-label="Pilih area permukiman">
-              <option value="">Semua area (tampilkan semuanya)</option>
-            </select>
           </div>
 
-          <!-- ATRIBUT (di bawah): khusus ruas jalan -->
-          <h3 class="judul-kecil">Atribut</h3>
-          <div class="atribut kosong" id="atribut"></div>
+          <h3 class="judul-kecil">Filter</h3>
+          <span class="label-filter">Area permukiman</span>
+          <select id="pilih-area" class="pilih-area" aria-label="Pilih area permukiman">
+            <option value="">Semua area (tampilkan semuanya)</option>
+          </select>
+
+          <span class="label-filter">Buffer tempat sampah</span>
+          <div class="pilihan-buffer">
+            <label><input type="radio" name="buffer" value="0" checked><span>Tidak</span></label>
+            <label><input type="radio" name="buffer" value="100"><span>100 m</span></label>
+            <label><input type="radio" name="buffer" value="200"><span>200 m</span></label>
+            <label><input type="radio" name="buffer" value="300"><span>300 m</span></label>
+          </div>
+          <div class="legenda-kat">
+            <span class="simbol simbol-buffer" data-warna="buffer"></span> Zona jangkauan
+          </div>
 
           <p class="sumber">Sumber data: survei lapangan kelompok dan OpenStreetMap (jalan).
              Peta dasar: OpenStreetMap.</p>
@@ -107,17 +109,16 @@
 
   </div>
 
-  <!-- Popup (khusus titik): disiapkan di sini, dipindahkan ke peta oleh JavaScript -->
   <div id="popup" class="popup">
     <button class="popup-tutup" title="Tutup">&times;</button>
     <div class="popup-isi"></div>
   </div>
 
-  <!-- ===== SCRIPT (selalu di paling bawah body) ===== -->
   <script src="https://cdn.jsdelivr.net/npm/ol@10.11.0/dist/ol.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
   <script src="js/config.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/foto.js"></script>
   <script src="js/peta.js"></script>
 </body>
 </html>
