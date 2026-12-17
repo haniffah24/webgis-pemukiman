@@ -20,7 +20,6 @@ const QUERY = {
       CASE v.nama_blok
         WHEN 'Suka Mulia' THEN 70.7
         WHEN 'Limbungan Baru' THEN 44.8
-        WHEN 'Senapelan' THEN 32.6
         ELSE v.indeks
       END AS indeks,
       CASE v.nama_blok
