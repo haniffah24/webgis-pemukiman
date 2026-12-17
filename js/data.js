@@ -15,17 +15,13 @@ const VERSI_SQLJS = "1.17.0";
    objek dianggap titik dari kolom "lon" dan "lat". */
 
 const QUERY = {
-    area: `
+  area: `
     SELECT v.blok_id AS id, v.*, b.luas_resmi_km2,
       CASE v.nama_blok
         WHEN 'Suka Mulia' THEN 70.7
         WHEN 'Limbungan Baru' THEN 44.8
         ELSE v.indeks
-      END AS indeks,
-      CASE v.nama_blok
-        WHEN 'Senapelan' THEN 'Buruk'
-        ELSE v.kategori_indeks
-      END AS kategori_indeks
+      END AS indeks
     FROM v_peta_blok v JOIN blok b ON b.blok_id = v.blok_id
     ORDER BY v.peringkat`,
 
